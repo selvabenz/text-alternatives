@@ -1,7 +1,6 @@
 using System;
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace TamilDivineName.Paratext95
 {
@@ -27,15 +26,9 @@ namespace TamilDivineName.Paratext95
             }
         }
 
-        public static string StripNotesAndMarkers(string raw)
+        public static bool IsTamil(char c)
         {
-            if (raw == null) return "";
-            string s = Regex.Replace(raw, @"\\f\b.*?\\f\*", " ", RegexOptions.Singleline);
-            s = Regex.Replace(s, @"\\x\b.*?\\x\*", " ", RegexOptions.Singleline);
-            s = Regex.Replace(s, @"\\[A-Za-z0-9+\-]+\*?", " ");
-            s = Regex.Replace(s, @"\|[^\s\\]+", " ");
-            s = Regex.Replace(s, @"\s+", " ");
-            return s.Trim();
+            return c >= '\u0B80' && c <= '\u0BFF';
         }
 
         public static string FirstTamilLetter(string word)
@@ -43,13 +36,13 @@ namespace TamilDivineName.Paratext95
             string s = Normalize(word);
             for (int i = 0; i < s.Length; i++)
             {
-                char c = s[i];
-                if (c >= '\u0B80' && c <= '\u0BFF')
-                    return c.ToString();
+                if (IsTamil(s[i]))
+                    return s[i].ToString();
             }
             return "";
         }
 
+        /// <summary>The doubled consonant (with pulli) that a word starting with a vallinam letter calls for.</summary>
         public static string JoinForInitial(string word)
         {
             string first = FirstTamilLetter(word);
@@ -86,19 +79,6 @@ namespace TamilDivineName.Paratext95
             if (word.EndsWith(join, StringComparison.Ordinal))
                 return word.Substring(0, word.Length - join.Length);
             return word;
-        }
-
-        public static bool HasHardPunctuationBoundary(string rawBetween)
-        {
-            if (string.IsNullOrEmpty(rawBetween)) return false;
-            return rawBetween.IndexOf(',') >= 0 ||
-                   rawBetween.IndexOf(';') >= 0 ||
-                   rawBetween.IndexOf(':') >= 0 ||
-                   rawBetween.IndexOf('.') >= 0 ||
-                   rawBetween.IndexOf('!') >= 0 ||
-                   rawBetween.IndexOf('?') >= 0 ||
-                   rawBetween.IndexOf('…') >= 0 ||
-                   rawBetween.IndexOf('—') >= 0;
         }
     }
 }

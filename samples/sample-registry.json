@@ -1,9 +1,11 @@
 {
-  "SchemaVersion": "0.1.0",
+  "SchemaVersion": "0.2.0",
   "ProjectShortName": "IRVTam",
+  "LexicalFallback": false,
   "Occurrences": [
     {
       "Key": "PSA.117.1.YHWH.1",
+      "Kind": "ND",
       "BookCode": "PSA",
       "Chapter": 117,
       "Verse": "1",
@@ -14,8 +16,12 @@
       "GrammarTag": "ACC",
       "SourceLeftJoin": "",
       "SourceRightJoin": "த்",
+      "LeftBlocked": true,
+      "RightBlocked": false,
       "ContextHash": "EXAMPLE_ONLY",
       "Stale": false,
+      "Orphan": false,
+      "Skip": false,
       "Karthar": {
         "Surface": "கர்த்தரை",
         "LeftJoin": "",
@@ -23,7 +29,7 @@
         "Approved": true
       },
       "Yahweh": {
-        "Surface": "<EDITOR_APPROVAL_REQUIRED>",
+        "Surface": "",
         "LeftJoin": "",
         "RightJoin": "த்",
         "Approved": false

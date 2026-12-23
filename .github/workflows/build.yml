@@ -1,0 +1,39 @@
+name: Build Paratext 9.5 Plugin
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # The plugin must stay buildable with the legacy compiler found on a
+      # Paratext 9.5 computer, so the source is held to C# 5.
+      - name: Check C# 5 source compatibility
+        shell: powershell
+        run: .\build\CHECK-CSharp5-SOURCE.ps1
+
+      # Compiles src\Core with the legacy compiler and runs the self-test.
+      # Paratext is not needed for this step.
+      - name: Run self-tests
+        shell: powershell
+        run: .\tests\run-tests.ps1
+
+      # Builds the full plugin against the Paratext plugin API from NuGet.
+      - name: Build plugin
+        run: dotnet build src\TamilDivineName.csproj --configuration Release
+
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: TamilDivineName-Paratext95
+          path: src/bin/Release/net48/TamilDivineName.ptxplg
+          if-no-files-found: error

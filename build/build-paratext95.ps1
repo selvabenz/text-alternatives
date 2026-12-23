@@ -217,9 +217,10 @@ No plugin source has been compiled yet.
 
     Write-Host "Facade folder   : $facadesDir"
 
-    $sources = Get-ChildItem $src -Filter *.cs |
-        Where-Object { $_.Name -notlike "*.Designer.cs" } |
-        ForEach-Object { $_.FullName }
+    # src\Core has no Paratext dependency; src\Plugin is the Paratext panel.
+    $sources = @(Get-ChildItem $src -Filter *.cs -Recurse |
+        Where-Object { $_.Name -notlike "*.Designer.cs" -and $_.FullName -notmatch "\\(bin|obj)\\" } |
+        ForEach-Object { $_.FullName })
 
     if (!$sources -or $sources.Count -eq 0) {
         throw "No C# source files found in $src"

@@ -1,14 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net48</TargetFramework>
+    <!-- C# 5 keeps the source buildable with the legacy compiler on a Paratext 9.5 computer. -->
     <LangVersion>5</LangVersion>
     <AssemblyName>TamilDivineName</AssemblyName>
     <RootNamespace>TamilDivineName.Paratext95</RootNamespace>
-    <UseWindowsForms>true</UseWindowsForms>
+    <Version>0.2.0</Version>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Deterministic>true</Deterministic>
     <Platforms>AnyCPU</Platforms>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="ParatextPluginInterfaces" Version="2.0.100" />

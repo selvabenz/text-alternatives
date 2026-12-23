@@ -1,5 +1,39 @@
 # Changelog
 
+## 0.2.0
+
+Export safety:
+
+- Export now scans the whole project first and refuses to write anything unless every divine name found has an approved form for the selected profile. Previously a name in a chapter that was never scanned, or added after the last scan, was exported in its source form.
+- Divine names in Psalm titles and book introductions (text before `\v 1`) and nested `\+nd` spans in footnotes are now found and rendered.
+- The left sandhi join is now adjusted across poetry and paragraph line breaks and across footnotes. No join is inferred or applied across punctuation or headings.
+- Export is all or nothing: books are rendered in memory and verified before any file is written. The integrity rule (only divine-name zones may differ from the source) is now actually checked.
+- Books are read whole from Paratext, so exported files always include the `\id` line and introduction.
+- Lexical-fallback occurrences can now be exported. They have their own keys (`...LEX.n`). Records created by the lexical fallback in 0.1.x are moved to the new keys on the first scan when their context is unchanged; any others appear as orphans and can be removed.
+
+Review workflow:
+
+- Approving a profile again clears the Stale flag. Previously a stale occurrence could never be exported again.
+- Edits typed in the grid are kept when scanning, and are saved when switching project or closing the panel.
+- Occurrences that no longer exist in Scripture are flagged Orphan and ignored by QA and export. New **Remove Orphans** button.
+- New **Skip** column to publish an occurrence unchanged.
+- QA no longer suggests a right join across punctuation, and reports a left join that cannot be applied.
+- The grid is sorted in canonical book order with numeric verse order.
+- Errors are reported in the panel instead of being thrown into Paratext. Commands are disabled while one is running.
+
+Registry:
+
+- Schema 0.2.0. Registries from 0.1.x load unchanged; keys and context hashes of `\nd` occurrences are the same, so existing approvals stay valid.
+- Saving is atomic and keeps the previous file as `.bak`. A corrupt registry file is reported and left untouched.
+
+Project:
+
+- Source split into `src/Core` (no Paratext dependency) and `src/Plugin`.
+- Self-test extended from 6 to over 130 checks covering scanning, registry, QA, rendering and export; `tests/run-tests.ps1` no longer needs Paratext.
+- Replaced the placeholder GitHub Actions workflow with one that runs the tests and builds the plugin.
+- Added `.gitignore`; build output is no longer committed.
+- Plugin version reported to Paratext now matches the changelog.
+
 ## 0.1.6
 
 - Standardize the Tamil display spelling to `யெகோவா`.

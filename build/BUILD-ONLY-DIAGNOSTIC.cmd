@@ -6,7 +6,7 @@ set "LOG=%CD%\build-only.log"
 cls
 echo Tamil Divine Name - BUILD ONLY
 echo.
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\build\CHECK-CSharp5-SOURCE.ps1" >> "%LOG%" 2>&1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\build\CHECK-CSharp5-SOURCE.ps1" > "%LOG%" 2>&1
 if not "%ERRORLEVEL%"=="0" (
   type "%LOG%"
   echo.
@@ -14,7 +14,7 @@ if not "%ERRORLEVEL%"=="0" (
   pause
   exit /b 1
 )
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\build\build-paratext95.ps1" > "%LOG%" 2>&1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%CD%\build\build-paratext95.ps1" >> "%LOG%" 2>&1
 set "EC=%ERRORLEVEL%"
 type "%LOG%"
 echo.

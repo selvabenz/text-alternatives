@@ -1,0 +1,33 @@
+# Build output
+dist/
+bin/
+obj/
+.build-deps/
+*.ptxplg
+*.rsp
+
+# Diagnostic logs written by the build launchers
+build-install.log
+build-only.log
+*.log
+
+# Visual Studio / editors
+.vs/
+*.user
+*.suo
+
+# Paratext interface DLLs must come from the Paratext installation or NuGet
+PluginInterfaces.dll
+CorePluginInterfaces.dll
+EmbeddedUiPluginInterfaces.dll
+
+# Local registries and publication exports
+registries/
+exports/
+*.SFM
+*.sfm
+
+# Temporary files
+*.tmp
+*.bak
+~$*

@@ -6,7 +6,8 @@ Write-Host "Checking source for syntax that the Paratext machine's C# 5 compiler
 
 $bad = @()
 
-foreach ($file in Get-ChildItem $src -Filter *.cs) {
+$files = Get-ChildItem $src -Filter *.cs -Recurse | Where-Object { $_.FullName -notmatch "\\(bin|obj)\\" }
+foreach ($file in $files) {
     $lineNo = 0
     foreach ($line in Get-Content $file.FullName) {
         $lineNo++
