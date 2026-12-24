@@ -5,7 +5,7 @@
     <LangVersion>5</LangVersion>
     <AssemblyName>TamilDivineName</AssemblyName>
     <RootNamespace>TamilDivineName.Paratext95</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <Deterministic>true</Deterministic>
     <Platforms>AnyCPU</Platforms>

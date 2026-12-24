@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- No change to what the plugin does or shows. Registries, approvals and exported text are the same as in 0.2.0; the registry schema stays 0.2.0.
+- The summary shown by **Run QA** (the blocking and other counts and the report lines) is now produced in `src/Core` instead of in the panel, so the self-test covers it. The self-test has 148 checks.
+
 ## 0.2.0
 
 Export safety:

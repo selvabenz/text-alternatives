@@ -9,7 +9,7 @@ namespace TamilDivineName.Paratext95
         public const string PluginTitle = "Tamil Divine Name";
 
         public string Name { get { return PluginTitle; } }
-        public Version Version { get { return new Version(0, 2, 0); } }
+        public Version Version { get { return new Version(0, 2, 1); } }
         public string VersionString { get { return Version.ToString(); } }
         public string Publisher { get { return "BCS Text Integration"; } }
 
