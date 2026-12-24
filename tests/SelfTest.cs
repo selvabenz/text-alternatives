@@ -488,6 +488,44 @@ public static class SelfTest
         True("missing form is blocking", findings.Count == 1 && TamilSandhiEngine.IsBlocking(findings[0]));
     }
 
+    private static void QaReportSummarisesRegistry()
+    {
+        List<string> lines = TamilSandhiEngine.CheckAll(NewRegistry(), Profiles.Karthar).ToLines();
+        Equal("empty registry: one line", 1, lines.Count);
+        Equal("empty registry passes", "PASS: no QA findings for karthar.", lines[0]);
+
+        string usfm = "\\c 1\n\\p\n\\v 1 \\nd கர்த்தரை\\nd*, துதியுங்கள்.\n\\v 2 \\nd கர்த்தரை\\nd* துதியுங்கள்.\n";
+        DivineNameRegistry registry = NewRegistry();
+        Scan(registry, "GEN", usfm);
+
+        foreach (OccurrenceRecord o in registry.Occurrences)
+        {
+            RecordEdit edit = EditOf(o);
+            edit.GrammarTag = "ACC";
+            edit.Karthar.Approved = true;
+            RegistryUpdater.ApplyEdit(o, edit);
+        }
+
+        // The report must not depend on the order of the registry.
+        registry.Occurrences.Reverse();
+
+        QaReport report = TamilSandhiEngine.CheckAll(registry, Profiles.Karthar);
+        Equal("warning only: nothing blocking", 0, report.BlockingCount);
+        Equal("warning only: one other", 1, report.OtherCount);
+        lines = report.ToLines();
+        Equal("warning only: summary plus finding", 2, lines.Count);
+        Equal("warning only: summary line", "0 blocking finding(s), 1 other, for karthar.", lines[0]);
+        Equal("finding line follows the summary", report.Findings[0].ToString(), lines[1]);
+
+        report = TamilSandhiEngine.CheckAll(registry, Profiles.Yahweh);
+        Equal("missing forms: two blocking", 2, report.BlockingCount);
+        Equal("missing forms: none other", 0, report.OtherCount);
+        Equal("missing forms: summary line", "2 blocking finding(s), 0 other, for yahweh.", report.ToLines()[0]);
+        Equal("findings in canonical order: first", "GEN.1.1.YHWH.1", report.Findings[0].Key);
+        Equal("findings in canonical order: second", "GEN.1.2.YHWH.1", report.Findings[1].Key);
+        Equal("registry order is left alone", "GEN.1.2.YHWH.1", registry.Occurrences[0].Key);
+    }
+
     private static void ExportIsAllOrNothing()
     {
         string exo = "\\id EXO\n\\c 1\n\\p\n\\v 1 \\nd கர்த்தர்\\nd* சொன்னார்.\n";
@@ -692,6 +730,7 @@ public static class SelfTest
         Run("render: skip", SkipLeavesNameUnchanged);
         Run("render: lexical names", LexicalNamesRender);
         Run("qa: punctuation and joins", QaRespectsPunctuationAndJoins);
+        Run("qa: registry report", QaReportSummarisesRegistry);
         Run("export: all or nothing", ExportIsAllOrNothing);
         Run("store: round trip, backup, legacy schema", RegistryRoundTrip);
         Run("grid sort order", SortOrderIsCanonical);

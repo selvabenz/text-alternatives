@@ -243,25 +243,7 @@ namespace TamilDivineName.Paratext95
             if (!Ready()) return;
             CommitGrid();
 
-            string profile = SelectedProfile();
-            List<string> lines = new List<string>();
-            int errors = 0;
-
-            foreach (OccurrenceRecord o in SortedOccurrences())
-            {
-                foreach (QaFinding f in TamilSandhiEngine.Check(o, profile))
-                {
-                    if (TamilSandhiEngine.IsBlocking(f)) errors++;
-                    lines.Add(f.ToString());
-                }
-            }
-
-            if (lines.Count == 0)
-                lines.Add("PASS: no QA findings for " + profile + ".");
-            else
-                lines.Insert(0, errors + " blocking finding(s), " + (lines.Count - errors) + " other, for " + profile + ".");
-
-            ShowLines(lines);
+            ShowLines(TamilSandhiEngine.CheckAll(_registry, SelectedProfile()).ToLines());
         }
 
         private void RemoveOrphans()

@@ -87,6 +87,21 @@ namespace TamilDivineName.Paratext95
             return findings;
         }
 
+        /// <summary>
+        /// Checks every occurrence in the registry for one profile, in
+        /// canonical book order.
+        /// </summary>
+        public static QaReport CheckAll(DivineNameRegistry registry, string profileName)
+        {
+            List<OccurrenceRecord> sorted = new List<OccurrenceRecord>(registry.Occurrences);
+            sorted.Sort(BookOrder.Compare);
+
+            QaReport report = new QaReport(profileName);
+            foreach (OccurrenceRecord o in sorted)
+                report.Findings.AddRange(Check(o, profileName));
+            return report;
+        }
+
         /// <summary>True when a finding must stop publication.</summary>
         public static bool IsBlocking(QaFinding finding)
         {
@@ -100,6 +115,51 @@ namespace TamilDivineName.Paratext95
             f.Severity = severity;
             f.Message = message;
             return f;
+        }
+    }
+
+    /// <summary>The QA findings of a whole registry for one profile.</summary>
+    public sealed class QaReport
+    {
+        public string Profile { get; private set; }
+        public List<QaFinding> Findings { get; private set; }
+
+        /// <summary>How many of the findings stop publication.</summary>
+        public int BlockingCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (QaFinding f in Findings)
+                {
+                    if (TamilSandhiEngine.IsBlocking(f)) count++;
+                }
+                return count;
+            }
+        }
+
+        public int OtherCount { get { return Findings.Count - BlockingCount; } }
+
+        public QaReport(string profile)
+        {
+            Profile = profile;
+            Findings = new List<QaFinding>();
+        }
+
+        /// <summary>A summary line followed by one line per finding.</summary>
+        public List<string> ToLines()
+        {
+            List<string> lines = new List<string>(Findings.Count + 1);
+            if (Findings.Count == 0)
+            {
+                lines.Add("PASS: no QA findings for " + Profile + ".");
+                return lines;
+            }
+
+            lines.Add(BlockingCount + " blocking finding(s), " + OtherCount + " other, for " + Profile + ".");
+            foreach (QaFinding f in Findings)
+                lines.Add(f.ToString());
+            return lines;
         }
     }
 }
